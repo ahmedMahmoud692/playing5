@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmed Mahmoud — Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f4f0;
+    --ink: #0f0f0d;
+    --muted: #888880;
+    --accent: #1a1a1a;
+    --line: #d8d6d0;
+    --tag-bg: #eceae4;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 48px;
+    background: var(--bg);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+  }
+  nav.scrolled { border-color: var(--line); }
+
+  .nav-logo {
+    font-family: 'Instrument Serif', serif;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0 48px;
+    padding-top: 100px;
+    align-items: center;
+    gap: 48px;
+  }
+
+  .hero-left { max-width: 540px; }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.1s forwards;
+  }
+
+  .hero-name {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(52px, 6vw, 88px);
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.25s forwards;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  .hero-bio {
+    color: var(--muted);
+    max-width: 400px;
+    line-height: 1.8;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.4s forwards;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.55s forwards;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 12px 28px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .btn-dark {
+    background: var(--ink);
+    color: var(--bg);
+    border: 1px solid var(--ink);
+  }
+  .btn-dark:hover { background: #333; border-color: #333; }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .btn-outline:hover { border-color: var(--ink); }
+
+  /* hero right: abstract visual */
+  .hero-visual {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    opacity: 0;
+    animation: fadeIn 1s 0.6s forwards;
+  }
+
+  .grid-art {
+    width: min(340px, 40vw);
+    aspect-ratio: 1;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+
+  .grid-art span {
+    aspect-ratio: 1;
+    background: var(--line);
+    border-radius: 2px;
+    transition: background 0.3s;
+  }
+
+  .grid-art span.dark { background: var(--ink); }
+  .grid-art span.mid { background: #c8c6c0; }
+  .grid-art span:hover { background: var(--ink) !important; }
+
+  /* SECTION COMMON */
+  section {
+    padding: 100px 48px;
+    border-top: 1px solid var(--line);
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 56px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 48px;
+    height: 1px;
+    background: var(--line);
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .skill-card {
+    background: var(--bg);
+    padding: 32px 28px;
+    transition: background 0.2s;
+  }
+  .skill-card:hover { background: var(--tag-bg); }
+
+  .skill-card h3 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+
+  .skill-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    padding: 4px 10px;
+    background: var(--tag-bg);
+    border-radius: 2px;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  /* PROJECTS */
+  .projects-list { display: flex; flex-direction: column; }
+
+  .project-item {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    align-items: start;
+    gap: 32px;
+    padding: 36px 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    color: inherit;
+    transition: padding-left 0.25s;
+    position: relative;
+  }
+  .project-item:hover { padding-left: 12px; }
+
+  .project-num {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    padding-top: 4px;
+  }
+
+  .project-info h3 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 28px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+
+  .project-info p {
+    color: var(--muted);
+    font-size: 12px;
+    max-width: 500px;
+    line-height: 1.7;
+  }
+
+  .project-arrow {
+    font-size: 20px;
+    color: var(--line);
+    padding-top: 4px;
+    transition: color 0.2s, transform 0.2s;
+  }
+  .project-item:hover .project-arrow {
+    color: var(--ink);
+    transform: translate(4px, -4px);
+  }
+
+  .project-stack {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-text h2 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(32px, 3.5vw, 52px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 28px;
+  }
+
+  .about-text h2 em { font-style: italic; color: var(--muted); }
+
+  .about-text p {
+    color: var(--muted);
+    line-height: 1.85;
+    margin-bottom: 16px;
+    font-size: 13px;
+  }
+
+  .about-details { display: flex; flex-direction: column; gap: 0; }
+
+  .detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+  }
+
+  .detail-row span:first-child { color: var(--muted); }
+
+  /* CONTACT */
+  .contact-inner {
+    max-width: 600px;
+  }
+
+  .contact-inner h2 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(40px, 5vw, 72px);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: 24px;
+  }
+
+  .contact-inner h2 em { font-style: italic; color: var(--muted); }
+
+  .contact-inner p {
+    color: var(--muted);
+    margin-bottom: 40px;
+    font-size: 13px;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .contact-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 13px;
+    transition: padding-left 0.2s;
+  }
+  .contact-link:hover { padding-left: 8px; }
+  .contact-link:hover .link-arrow { color: var(--ink); }
+
+  .link-label { color: var(--muted); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .link-arrow { color: var(--line); transition: color 0.2s; }
+
+  /* FOOTER */
+  footer {
+    padding: 32px 48px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .hero { grid-template-columns: 1fr; padding: 120px 24px 60px; min-height: auto; }
+    .hero-visual { display: none; }
+    section { padding: 64px 24px; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .project-item { grid-template-columns: 48px 1fr auto; gap: 16px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    footer { flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#" class="nav-logo">AM</a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home" style="border-top:none;">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Software Engineer — Cairo, EG</p>
+    <h1 class="hero-name">Ahmed<br><em>Mahmoud</em></h1>
+    <p class="hero-bio">I build thoughtful, performant software — from clean APIs to polished user interfaces. I care about the details that make products feel right.</p>
+    <div class="hero-cta">
+      <a href="#work" class="btn btn-dark">View Work</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="grid-art" id="gridArt"></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label reveal">Expertise</p>
+  <div class="skills-grid reveal">
+    <div class="skill-card">
+      <h3>Backend</h3>
+      <p>Designing scalable systems, clean REST APIs, and reliable server-side logic.</p>
+      <div class="tags">
+        <span class="tag">Node.js</span>
+        <span class="tag">Python</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">Redis</span>
+        <span class="tag">Docker</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3>Frontend</h3>
+      <p>Building responsive, accessible interfaces with attention to performance and UX.</p>
+      <div class="tags">
+        <span class="tag">React</span>
+        <span class="tag">TypeScript</span>
+        <span class="tag">Next.js</span>
+        <span class="tag">CSS</span>
+        <span class="tag">Figma</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3>Infrastructure</h3>
+      <p>Deploying and maintaining cloud infrastructure, CI/CD pipelines, and monitoring.</p>
+      <div class="tags">
+        <span class="tag">AWS</span>
+        <span class="tag">GitHub Actions</span>
+        <span class="tag">Terraform</span>
+        <span class="tag">Linux</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <p class="section-label reveal">Selected Projects</p>
+  <div class="projects-list">
+
+    <a href="#" class="project-item reveal">
+      <span class="project-num">01</span>
+      <div class="project-info">
+        <h3>Storefront API</h3>
+        <p>A headless e-commerce backend serving 50k+ monthly requests. Designed for extensibility with a plugin architecture and real-time inventory sync.</p>
+        <div class="project-stack tags">
+          <span class="tag">Node.js</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span>
+        </div>
+      </div>
+      <span class="project-arrow">↗</span>
+    </a>
+
+    <a href="#" class="project-item reveal">
+      <span class="project-num">02</span>
+      <div class="project-info">
+        <h3>Dashboard UI</h3>
+        <p>An analytics dashboard for a SaaS product — real-time charts, filterable data tables, and a fully keyboard-navigable interface.</p>
+        <div class="project-stack tags">
+          <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Recharts</span>
+        </div>
+      </div>
+      <span class="project-arrow">↗</span>
+    </a>
+
+    <a href="#" class="project-item reveal">
+      <span class="project-num">03</span>
+      <div class="project-info">
+        <h3>DevOps Toolkit</h3>
+        <p>A collection of CLI tools and GitHub Actions for automating deployments, health checks, and environment provisioning across teams.</p>
+        <div class="project-stack tags">
+          <span class="tag">Python</span><span class="tag">Docker</span><span class="tag">AWS</span>
+        </div>
+      </div>
+      <span class="project-arrow">↗</span>
+    </a>
+
+    <a href="#" class="project-item reveal">
+      <span class="project-num">04</span>
+      <div class="project-info">
+        <h3>Auth Service</h3>
+        <p>A standalone authentication microservice with JWT, refresh token rotation, OAuth2 providers, and rate-limiting built in.</p>
+        <div class="project-stack tags">
+          <span class="tag">Node.js</span><span class="tag">Redis</span><span class="tag">OAuth2</span>
+        </div>
+      </div>
+      <span class="project-arrow">↗</span>
+    </a>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label reveal">About</p>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <h2>Building software that <em>lasts.</em></h2>
+      <p>I'm a software engineer based in Cairo with a focus on backend systems and full-stack web development. I've worked on products ranging from early-stage startups to high-traffic platforms.</p>
+      <p>I believe good engineering is as much about communication and clarity as it is about code. I write documentation, care about code reviews, and think carefully about API design.</p>
+      <p>When I'm not building, I'm reading about distributed systems, contributing to open source, or teaching programming to aspiring developers.</p>
+    </div>
+    <div class="about-details">
+      <div class="detail-row">
+        <span>Location</span>
+        <span>Cairo, Egypt</span>
+      </div>
+      <div class="detail-row">
+        <span>Experience</span>
+        <span>5+ years</span>
+      </div>
+      <div class="detail-row">
+        <span>Availability</span>
+        <span>Open to opportunities</span>
+      </div>
+      <div class="detail-row">
+        <span>Languages</span>
+        <span>Arabic, English</span>
+      </div>
+      <div class="detail-row">
+        <span>Education</span>
+        <span>B.Sc. Computer Science</span>
+      </div>
+      <div class="detail-row">
+        <span>Focus</span>
+        <span>Full-stack & Systems</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner reveal">
+    <h2>Let's work <em>together.</em></h2>
+    <p>Open to freelance projects, full-time roles, and interesting collaborations. I usually reply within 24 hours.</p>
+    <div class="contact-links">
+      <a href="mailto:ahmed@example.com" class="contact-link">
+        <div>
+          <div class="link-label">Email</div>
+          <div>ahmed@example.com</div>
+        </div>
+        <span class="link-arrow">↗</span>
+      </a>
+      <a href="https://github.com/" target="_blank" class="contact-link">
+        <div>
+          <div class="link-label">GitHub</div>
+          <div>github.com/ahmedmahmoud</div>
+        </div>
+        <span class="link-arrow">↗</span>
+      </a>
+      <a href="https://linkedin.com/" target="_blank" class="contact-link">
+        <div>
+          <div class="link-label">LinkedIn</div>
+          <div>linkedin.com/in/ahmedmahmoud</div>
+        </div>
+        <span class="link-arrow">↗</span>
+      </a>
+      <a href="#" class="contact-link">
+        <div>
+          <div class="link-label">Resume</div>
+          <div>Download CV — PDF</div>
+        </div>
+        <span class="link-arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Ahmed Mahmoud</span>
+  <span>Designed & Built with care</span>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Grid art generation
+  const grid = document.getElementById('gridArt');
+  const pattern = [
+    1,0,1,0,1,
+    0,2,0,1,0,
+    1,0,1,0,2,
+    0,1,0,2,0,
+    1,0,2,0,1,
+  ];
+  pattern.forEach(v => {
+    const s = document.createElement('span');
+    if (v === 1) s.classList.add('dark');
+    if (v === 2) s.classList.add('mid');
+    grid.appendChild(s);
+  });
+
+  // Subtle grid animation
+  setInterval(() => {
+    const spans = grid.querySelectorAll('span');
+    const idx = Math.floor(Math.random() * spans.length);
+    spans[idx].style.background = '#0f0f0d';
+    setTimeout(() => spans[idx].style.background = '', 400);
+  }, 800);
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
